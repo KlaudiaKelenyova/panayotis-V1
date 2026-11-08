@@ -215,7 +215,7 @@ async function startTalking() {
   } catch (e) {
     state.conversation = null;
     setTalkLook("idle");
-    const msg = /Permission|NotAllowed/i.test(e.name + e.message)
+          const msg = e.name === "NotAllowedError"
       ? "Microphone blocked. iPhone Settings → Safari → Microphone → Allow."
       : e.message;
     setStatus(statusEl, msg, "err");
