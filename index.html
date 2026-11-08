@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Panayotis</title>
+  <meta name="theme-color" content="#0b1a2e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Panayotis">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="icon" href="icons/icon-512.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">Π</span>
+      <div>
+        <h1>Panayotis</h1>
+        <p class="tag">your Greek teacher on wheels</p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ PRACTISE ============ -->
+    <section id="view-practise" class="view active" aria-label="Practise">
+      <div class="seg" role="tablist" aria-label="Session type">
+        <button class="seg-btn active" data-mode="free" role="tab" aria-selected="true">Free talk</button>
+        <button class="seg-btn" data-mode="lesson" role="tab" aria-selected="false">From my lessons</button>
+      </div>
+
+      <div id="free-box" class="card">
+        <label for="topic">Topic <span class="muted">(optional, you can also just say it)</span></label>
+        <input id="topic" type="text" placeholder="e.g. greetings and numbers" autocomplete="off">
+      </div>
+
+      <div id="lesson-box" class="card hidden">
+        <p class="label">Which lessons?</p>
+        <div id="lesson-picks" class="picks"></div>
+        <p id="no-lessons" class="muted hidden">No lessons yet. Add one in the <button class="link" data-goto="lessons">Lessons</button> tab.</p>
+      </div>
+
+      <div class="talk-zone">
+        <button id="talk-btn" class="talk" aria-live="polite">
+          <span class="ring" aria-hidden="true"></span>
+          <span class="talk-label">Start</span>
+        </button>
+        <p id="status" class="status">Tap Start, then say hi to Panayotis</p>
+        <div class="talk-tools">
+          <button id="mute-btn" class="chip hidden" aria-pressed="false">🎙️ Mute me</button>
+          <button id="captions-btn" class="chip" aria-pressed="false">💬 Captions</button>
+        </div>
+      </div>
+
+      <div id="captions" class="captions hidden" aria-live="polite"></div>
+
+      <p class="safety">🚗 Set it up before you drive, phone in a holder, screen on. Hands on the wheel, Panayotis does the rest.</p>
+    </section>
+
+    <!-- ============ LESSONS ============ -->
+    <section id="view-lessons" class="view" aria-label="Lessons">
+      <div class="card">
+        <h2>Add today's lesson</h2>
+        <p class="muted">Snap your school pages (up to 4) and/or paste text. Panayotis turns it into notes you can check before saving.</p>
+        <label class="file-btn">
+          📸 Take or choose photos
+          <input id="photo-input" type="file" accept="image/*" multiple>
+        </label>
+        <div id="thumbs" class="thumbs"></div>
+        <label for="paste-text">Or paste / type the lesson</label>
+        <textarea id="paste-text" rows="4" placeholder="e.g. ένα, δύο, τρία… / Καλημέρα = good morning"></textarea>
+        <button id="read-btn" class="primary">✨ Make lesson notes</button>
+        <p id="read-status" class="status small"></p>
+      </div>
+
+      <div id="review-box" class="card hidden">
+        <h2>Check the notes</h2>
+        <label for="review-title">Title</label>
+        <input id="review-title" type="text">
+        <label for="review-notes">Notes (fix anything that looks wrong)</label>
+        <textarea id="review-notes" rows="14"></textarea>
+        <div class="row">
+          <button id="save-lesson" class="primary">💾 Save lesson</button>
+          <button id="discard-lesson" class="ghost">Discard</button>
+        </div>
+      </div>
+
+      <h2 class="list-title">My lessons</h2>
+      <div id="lesson-list" class="lesson-list"></div>
+      <p id="lesson-empty" class="muted">Nothing saved yet.</p>
+
+      <div class="card">
+        <h2>Backup</h2>
+        <p class="muted">Lessons live on this phone only. Save a backup file now and then.</p>
+        <div class="row">
+          <button id="export-btn" class="ghost">⬇️ Save backup</button>
+          <label class="ghost file-inline">⬆️ Restore backup<input id="import-input" type="file" accept="application/json,.json"></label>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SETTINGS ============ -->
+    <section id="view-settings" class="view" aria-label="Settings">
+      <div class="card">
+        <h2>Settings</h2>
+        <label for="name-input">Your name</label>
+        <input id="name-input" type="text" autocomplete="given-name">
+        <label for="pass-input">App passcode <span class="muted">(the one you set in Vercel)</span></label>
+        <input id="pass-input" type="password" autocomplete="off">
+        <div class="row">
+          <button id="save-settings" class="primary">Save</button>
+          <button id="test-btn" class="ghost">🔌 Test connection</button>
+        </div>
+        <p id="settings-status" class="status small"></p>
+      </div>
+      <div class="card">
+        <h2>Add to Home Screen</h2>
+        <p class="muted">In Safari tap Share ⬆️ → “Add to Home Screen”. Then Panayotis opens like a normal app.</p>
+      </div>
+      <p class="muted center">Panayotis v1 · voice by ElevenLabs · lesson reading by Claude</p>
+    </section>
+  </main>
+
+  <nav class="tabs" aria-label="Main">
+    <button class="tab active" data-view="practise">🗣️<span>Practise</span></button>
+    <button class="tab" data-view="lessons">📚<span>Lessons</span></button>
+    <button class="tab" data-view="settings">⚙️<span>Settings</span></button>
+  </nav>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <script src="vendor/elevenlabs-client.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

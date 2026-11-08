@@ -1,0 +1,10 @@
+{
+  "name": "panayotis",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Panayotis: a bilingual Greek-English voice tutor for practising in the car.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  }
+}
